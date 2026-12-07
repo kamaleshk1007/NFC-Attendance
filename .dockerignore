@@ -1,0 +1,11 @@
+target
+.git
+.env
+*.log
+
+# Extra safety; does not affect required exclusions above
+target/
+.git/
+.env.*
+*.tmp
+*.class
