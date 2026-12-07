@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Security Demo — NFC Attendance</title>
+  <link rel="stylesheet" href="style.css?v=4">
+</head>
+<body>
+  <div class="container">
+    <h1>Flaw Demo</h1>
+    <p class="muted">Compare trusting writable card data with secure hardware-UID attendance.</p>
+
+    <div id="nfcNotice" class="nfc-warning"></div>
+    <div id="apiNotice" class="nfc-warning"></div>
+    <div id="scanningHint" class="scanning-hint" style="display:none;">Hold the card on the back of the phone...</div>
+
+    <div class="section">
+      <button class="btn" id="markInsecureFromDemo">Insecure normal tap</button>
+      <div class="demo-result demo-insecure" id="demoInsecureResult"></div>
+    </div>
+
+    <div class="section">
+      <button class="btn" id="markSecureFromDemo">Secure UID tap</button>
+      <div class="demo-result demo-secure" id="demoSecureResult"></div>
+    </div>
+
+    <div class="section write-section">
+      <label>Roll number to write</label>
+      <input type="text" id="writeRoll" class="input" placeholder="roll number to write">
+      <button class="btn" id="writeBtn">Write roll number to tag</button>
+    </div>
+
+    <div id="lastNFCUid"></div>
+    <div id="nfcLog"></div>
+    <p><a class="back" href="index.html">Back to dashboard</a></p>
+  </div>
+
+  <script src="shared.js?v=4"></script>
+  <script src="flaw-demo.js?v=4"></script>
+</body>
+</html>

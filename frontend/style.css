@@ -1,21 +1,212 @@
-/* NFC Attendance Frontend – plain CSS, no build step */
-:root { --bg:#111; --fg:#eee; --ac:#2d7ff9; --accent:#1b7f3b; --warn:#a36b00; --bad:#9b2226; --card:#222; --radius:12px; }
-* { box-sizing:border-box; }
-body{margin:0;font-family:sans-serif;background:var(--bg);color:var(--fg)}
-.container{max-width:360px;margin:auto;padding:12px}
-h1{text-align:center;margin:0 0 16px}
-.section{margin:12px 0;padding:12px;background:var(--card);border-radius:var(--radius)}
-.section h2{margin:0 0 8px;font-size:1.1rem}
-.nfc-warning{background:#2a2a2a;padding:10px;border-radius:var(--radius);margin:8px 0;display:none}
-.nfc-warning.visible{display:block}
-.btn{width:100%;font-size:16px;padding:12px;border:none;border-radius:var(--radius);cursor:pointer;background:var(--ac);color:#fff;margin:6px 0}
-.btn:disabled{background:#555;cursor:not-allowed}
-.input{width:100%;padding:10px;margin:6px 0;border:none;border-radius:6px;background:#333;color:#fff}
-.result{padding:10px;margin:8px 0;border-radius:var(--radius);font-size:1rem;display:none}
-.result.accepted{background:var(--accent);color:#fff;display:block}
-.result.duplicate{background:var(--accent);color:#fff;display:block}
-.result.unknown{background:var(--bad);color:#fff;display:block}
-.result.message{background:var(--warn);color:#fff;display:block}
-.side-by-side{display:flex;gap:8px;flex-wrap:wrap}
-.side-box{flex:1;min-width:150px;padding:8px;background:#333;border-radius:var(--radius)}
-.status-dot{width:8px;height:8px;border-radius:50%;margin-right:6px}
+/* NFC Attendance — clean dark mobile-first shared style. Cache-busted ?v=4. */
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  padding: 0;
+  background: #0f0f1a;
+  color: #e0e0e0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.container {
+  max-width: 560px;
+  margin: 0 auto;
+  padding: 1rem;
+}
+
+h1 { font-size: 1.6rem; margin: 0 0 0.6rem; color: #fff; }
+h2 { font-size: 1.1rem; margin: 0 0 0.4rem; color: #fff; }
+
+/* Dashboard status + cards */
+.status {
+  margin: 0.75rem 0 1.25rem;
+  padding: 0.75rem 1rem;
+  background: #1a1a2e;
+  border-radius: 8px;
+  color: #c8c8d8;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 0.9rem;
+  margin: 1rem 0;
+}
+
+.card {
+  display: block;
+  padding: 1.1rem;
+  background: #1a1a2e;
+  border: 1px solid #3a3a4a;
+  border-radius: 10px;
+  color: inherit;
+  text-decoration: none;
+  min-height: 120px;
+}
+
+.card:focus { outline: 2px solid #7ec8ff; outline-offset: 2px; }
+.card:active { transform: scale(0.99); }
+.card p { margin: 0.25rem 0 0; color: #a8a8b8; font-size: 0.9rem; }
+
+.footer-link { margin: 1.5rem 0 0.5rem; text-align: center; }
+.security-link { color: #8a8a9a; font-size: 0.85rem; text-decoration: none; }
+.security-link:focus { outline: 2px solid #7ec8ff; outline-offset: 2px; }
+
+/* Shared per-page */
+.back {
+  display: inline-block;
+  margin-top: 1rem;
+  color: #9ecbff;
+  text-decoration: none;
+  font-size: 0.9rem;
+}
+
+.back:focus { outline: 2px solid #7ec8ff; outline-offset: 2px; }
+
+.muted { color: #9a9aaa; font-size: 0.9rem; }
+
+.section {
+  margin: 1.25rem 0;
+  padding: 1rem;
+  background: #1a1a2e;
+  border-radius: 8px;
+}
+
+/* Last UID read at top */
+#lastNFCUid {
+  margin: 0.75rem 0;
+  padding: 0.5rem 0.75rem;
+  background: #1a1a2e;
+  border-radius: 6px;
+  font-size: 0.9rem;
+  color: #aaa;
+  min-height: 1.4rem;
+  word-break: break-all;
+}
+
+/* Scanning hint */
+.scanning-hint {
+  margin: 0.5rem 0 1rem;
+  padding: 0.75rem 1rem;
+  background: #1e3a5f;
+  color: #a0d8ff;
+  border-radius: 6px;
+  font-size: 0.95rem;
+  text-align: center;
+}
+
+/* Banner */
+.nfc-warning {
+  margin: 0.5rem 0 1rem;
+  padding: 0.75rem 1rem;
+  background: #3a1e1e;
+  color: #ff8a8a;
+  border-radius: 6px;
+  font-size: 0.9rem;
+  display: none;
+}
+
+/* Buttons */
+.btn {
+  display: block;
+  width: 100%;
+  margin: 0.5rem 0;
+  padding: 0.75rem 1rem;
+  font-size: 1rem;
+  cursor: pointer;
+  border: none;
+  border-radius: 6px;
+  background: #2d5a8a;
+  color: #fff;
+}
+
+.btn:focus { outline: 2px solid #7ec8ff; outline-offset: 2px; }
+.btn:active { transform: scale(0.98); }
+
+/* Inputs */
+.input {
+  width: 100%;
+  margin: 0.3rem 0 0.5rem;
+  padding: 0.6rem;
+  font-size: 1rem;
+  background: #0f0f1a;
+  color: #e0e0e0;
+  border: 1px solid #3a3a4a;
+  border-radius: 4px;
+}
+
+/* Results */
+.result,
+.demo-result {
+  margin-top: 0.75rem;
+  padding: 0.6rem 0.8rem;
+  background: #2a2a3a;
+  color: #e0e0e0;
+  border-radius: 4px;
+  font-size: 0.9rem;
+  display: none;
+  word-break: break-word;
+}
+
+.result.accepted,
+.demo-result.accepted { background: #1f3a1f; color: #7fdf7f; }
+.result.duplicate,
+.demo-result.duplicate { background: #3a3a1f; color: #ffd700; }
+.result.unknown,
+.demo-result.unknown { background: #3a2a1f; color: #ffcc66; }
+.result.message,
+.demo-result.message { background: #2a2a3a; color: #c0c0c0; }
+.result.error,
+.demo-result.error { background: #3a1f1f; color: #ff8a8a; }
+
+.demo-insecure { border-left: 3px solid #ff8a8a; }
+.demo-secure { border-left: 3px solid #7fdf7f; }
+
+/* Write-to-tag */
+.write-section { margin-top: 1rem; }
+
+/* On-screen log */
+#nfcLog {
+  margin: 1rem 0;
+  padding: 0.5rem 0.75rem;
+  background: #1a1a2e;
+  border-radius: 4px;
+  font-size: 0.8rem;
+  color: #888;
+  display: none;
+  word-break: break-all;
+}
+
+/* Report */
+.report-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 1rem;
+  font-size: 0.85rem;
+}
+
+.report-table th,
+.report-table td {
+  padding: 0.45rem 0.5rem;
+  border-bottom: 1px solid #3a3a4a;
+  text-align: left;
+  word-break: break-all;
+}
+
+.report-table th { color: #fff; background: #1a1a2e; }
+
+/* Mobile-first; keep panels stacked. */
+@media (max-width: 600px) {
+  .container { padding: 0.9rem; }
+  .cards { grid-template-columns: 1fr; }
+  .section { margin: 1rem 0; }
+  .report-table { font-size: 0.78rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .btn:active,
+  .card:active { transform: none; }
+}

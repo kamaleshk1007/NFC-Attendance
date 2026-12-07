@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Authorize Card — NFC Attendance</title>
+  <link rel="stylesheet" href="style.css?v=4">
+</head>
+<body>
+  <div class="container">
+    <h1>Authorize Card</h1>
+
+    <div id="nfcNotice" class="nfc-warning"></div>
+    <div id="apiNotice" class="nfc-warning"></div>
+    <div id="scanningHint" class="scanning-hint" style="display:none;">Hold the card on the back of the phone...</div>
+
+    <div class="section">
+      <label>Roll number <input type="text" id="authRoll" class="input" required></label>
+      <button class="btn" id="authBtn">Tap card</button>
+      <div class="result" id="authResult"></div>
+    </div>
+
+    <div id="lastNFCUid"></div>
+    <div id="nfcLog"></div>
+    <p><a class="back" href="index.html">Back to dashboard</a></p>
+  </div>
+
+  <script src="shared.js?v=4"></script>
+  <script src="authorize.js?v=4"></script>
+</body>
+</html>

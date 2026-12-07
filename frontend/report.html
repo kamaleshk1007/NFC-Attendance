@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Attendance Report — NFC Attendance</title>
+  <link rel="stylesheet" href="style.css?v=4">
+</head>
+<body>
+  <div class="container">
+    <h1>Attendance Report</h1>
+
+    <div id="apiNotice" class="nfc-warning"></div>
+
+    <div class="section">
+      <label>Date <input type="date" id="reportDate" class="input"></label>
+      <button class="btn" id="refreshReport">Refresh</button>
+      <div class="result" id="reportStatus"></div>
+    </div>
+
+    <div id="reportTableWrap"></div>
+    <p><a class="back" href="index.html">Back to dashboard</a></p>
+  </div>
+
+  <script src="shared.js?v=4"></script>
+  <script src="report.js?v=4"></script>
+</body>
+</html>
