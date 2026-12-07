@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NFC Attendance — Student</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <h1>NFC Attendance</h1>
+
+    <!-- NFC Support Notice -->
+    <div id="nfcNotice" class="nfc-warning">
+      Web NFC is not available. This page needs Chrome on Android and HTTPS (or localhost).
+    </div>
+
+    <!-- Authorize Section -->
+    <div id="authorizeSection" class="section">
+      <h2>Authorize Card</h2>
+      <label>Roll number <input type="text" id="authRoll" class="input" required></label>
+      <button class="btn" id="authBtn">Tap card</button>
+      <div class="result" id="authResult"></div>
+    </div>
+
+    <!-- Mark Attendance Section -->
+    <div id="markSection" class="section">
+      <h2>Mark Attendance</h2>
+      <button class="btn" id="markBtn">Tap card</button>
+      <div class="result" id="markResult"></div>
+    </div>
+
+    <!-- Flaw Demo Section -->
+    <div id="demoSection" class="section">
+      <h2>Flaw Demo — Normal Tag Mode</h2>
+      <p>This mode trusts the roll number stored on the card. <span class="insecure">Insecure: a rewritten card can mark a friend present.</span></p>
+      <div class="side-by-side">
+        <div class="side-box" id="demoInsecure">
+          <strong>Insecure (normal)</strong><br>
+          <div id="demoInsecureResult" class="result message"></div>
+        </div>
+        <div class="side-box" id="demoSecure">
+          <strong>Secure (hardware UID)</strong><br>
+          <div id="demoSecureResult" class="result message"></div>
+        </div>
+      </div>
+      <p>
+        <button class="btn" id="writeBtn">Write roll number to tag</button>
+        <input type="text" id="writeRoll" class="input" placeholder="roll number" disabled>
+      </p>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

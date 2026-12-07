@@ -1,0 +1,21 @@
+/* NFC Attendance Frontend – plain CSS, no build step */
+:root { --bg:#111; --fg:#eee; --ac:#2d7ff9; --accent:#1b7f3b; --warn:#a36b00; --bad:#9b2226; --card:#222; --radius:12px; }
+* { box-sizing:border-box; }
+body{margin:0;font-family:sans-serif;background:var(--bg);color:var(--fg)}
+.container{max-width:360px;margin:auto;padding:12px}
+h1{text-align:center;margin:0 0 16px}
+.section{margin:12px 0;padding:12px;background:var(--card);border-radius:var(--radius)}
+.section h2{margin:0 0 8px;font-size:1.1rem}
+.nfc-warning{background:#2a2a2a;padding:10px;border-radius:var(--radius);margin:8px 0;display:none}
+.nfc-warning.visible{display:block}
+.btn{width:100%;font-size:16px;padding:12px;border:none;border-radius:var(--radius);cursor:pointer;background:var(--ac);color:#fff;margin:6px 0}
+.btn:disabled{background:#555;cursor:not-allowed}
+.input{width:100%;padding:10px;margin:6px 0;border:none;border-radius:6px;background:#333;color:#fff}
+.result{padding:10px;margin:8px 0;border-radius:var(--radius);font-size:1rem;display:none}
+.result.accepted{background:var(--accent);color:#fff;display:block}
+.result.duplicate{background:var(--accent);color:#fff;display:block}
+.result.unknown{background:var(--bad);color:#fff;display:block}
+.result.message{background:var(--warn);color:#fff;display:block}
+.side-by-side{display:flex;gap:8px;flex-wrap:wrap}
+.side-box{flex:1;min-width:150px;padding:8px;background:#333;border-radius:var(--radius)}
+.status-dot{width:8px;height:8px;border-radius:50%;margin-right:6px}
