@@ -17,6 +17,8 @@ public class Tap {
 
     public enum Status { ACCEPTED, DUPLICATE, UNKNOWN }
 
+    public enum Source { HARDWARE_UID, CARD_DATA }
+
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
@@ -37,14 +39,23 @@ public class Tap {
     @Column(nullable = false, length = 16)
     private Status status;
 
+    @Enumerated(EnumType.STRING)
+    @Column(name = "card_source", length = 16)
+    private Source source;
+
     protected Tap() {}
 
     public Tap(String uid, String studentId, Instant tappedAt, Instant receivedAt, Status status) {
+        this(uid, studentId, tappedAt, receivedAt, status, Source.HARDWARE_UID);
+    }
+
+    public Tap(String uid, String studentId, Instant tappedAt, Instant receivedAt, Status status, Source source) {
         this.uid = uid;
         this.studentId = studentId;
         this.tappedAt = tappedAt;
         this.receivedAt = receivedAt;
         this.status = status;
+        this.source = source;
     }
 
     public Long getId() { return id; }
@@ -53,4 +64,5 @@ public class Tap {
     public Instant getTappedAt() { return tappedAt; }
     public Instant getReceivedAt() { return receivedAt; }
     public Status getStatus() { return status; }
+    public Source getSource() { return source; }
 }
