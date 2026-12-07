@@ -23,6 +23,9 @@ public class AttendanceController {
     public record TagResponse(String uid, String studentId) {}
     public record TapRequest(@NotBlank String uid, Instant tappedAt) {}
     public record TapResponse(String status, String uid, String studentId, Instant tappedAt, Instant receivedAt) {}
+    public record MarkRequest(@NotBlank String uid) {}
+    public record MarkResponse(String status, String uid, String rollNumber, Instant tappedAt,
+            Instant receivedAt, String message) {}
 
     private final AttendanceService service;
 
@@ -45,6 +48,25 @@ public class AttendanceController {
     @GetMapping("/taps")
     public List<TapResponse> recent() {
         return service.recent().stream().map(AttendanceController::toResponse).toList();
+    }
+
+    /**
+     * Secure attendance endpoint: the hardware UID is the only identity input.
+     */
+    @PostMapping("/attendance/mark")
+    public MarkResponse mark(@Valid @RequestBody MarkRequest req) {
+        Tap tap = service.recordTap(req.uid(), null);
+        return new MarkResponse(tap.getStatus().name(), tap.getUid(), tap.getStudentId(),
+                tap.getTappedAt(), tap.getReceivedAt(), markMessage(tap));
+    }
+
+    private static String markMessage(Tap tap) {
+        return switch (tap.getStatus()) {
+            case ACCEPTED -> "Attendance marked for roll number " + tap.getStudentId() + ".";
+            case DUPLICATE -> "Duplicate tap ignored; attendance for roll number "
+                    + tap.getStudentId() + " was already marked within the duplicate window.";
+            case UNKNOWN -> "Unknown card UID. Authorize it first with POST /api/cards/authorize.";
+        };
     }
 
     private static TapResponse toResponse(Tap t) {
